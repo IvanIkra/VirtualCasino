@@ -1,20 +1,23 @@
-# Online Casino Platform
+# VirtualCasino
 
-Welcome to the Online Casino Platform project! This is a web-based application built with Flask and Socket.IO, offering a variety of engaging casino games.
+A play-money casino website: Crash, Mines, Slots and Roulette, user accounts with a balance and a
+transaction history, and an admin panel for users and game settings. No real money is involved;
+watching an ad video adds 1,000 credits. The interface is in Russian.
 
-## Features:
+**Live demo:** https://ivanikra.github.io/VirtualCasino/. It is a static port on the `gh-pages`
+branch: the games run in the browser and accounts are kept in `localStorage`, so each visitor has
+their own data. Demo admin: `admin` / `admin`.
 
-*   **User Accounts:** Secure user registration, login, and profile management.
-*   **Balance Management:** Users can view and manage their balance, including deposits via advertising.
-*   **Diverse Games:** Play popular casino games like Crash and Mines, Slots and Roulette.
-*   **Game Logic:** Robust server-side game logic ensuring fair play.
-*   **Real-time Updates:** Seamless gameplay experience with real-time updates using Socket.IO.
-*   **Transaction History:** Detailed history of all user transactions (bets, wins, deposits).
-*   **Admin Panel:** Administrative interface for managing users and game configurations.
+## The Flask version (`main`)
 
-This platform is designed to be a foundation for a feature-rich online casino experience.
+- Flask, Flask-SQLAlchemy (SQLite) and Flask-SocketIO; Bootstrap 5 on the front end.
+- Slots and Roulette are plain HTTP requests (`/play/slots`, `/play/roulette`); Crash and Mines run
+  over Socket.IO (`place_bet`, `reveal_position`, `cashout`), with the game state on the server.
+- Game settings (symbols, weights, payouts) are edited as JSON in the admin panel.
+- On first start the app creates an `admin` user with the password `admin`: change it before showing
+  the site to anyone.
 
-## Setup
+## Run
 
 1. Create a virtual environment:
 ```bash
@@ -90,13 +93,6 @@ casino/
 - Classic roulette with bets on numbers, colors, even/odd.
 - Configurable payouts.
 
-## Technologies Used
+## License
 
-- Python 3.x
-- Flask
-- Flask-SQLAlchemy
-- Flask-SocketIO
-- Socket.IO (Client-side JavaScript library)
-- Bootstrap 5
-- JavaScript
-- HTML5/CSS3
+MIT, see [`LICENSE`](LICENSE).
