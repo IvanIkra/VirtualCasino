@@ -1,36 +1,36 @@
-# Виртуальное Казино — статическая версия для GitHub Pages
+# VirtualCasino: static version for GitHub Pages
 
-Эта ветка (`gh-pages`) содержит только сайт для GitHub Pages. Исходный Flask-проект находится в ветке `main`.
+This branch (`gh-pages`) holds only the GitHub Pages site. The original Flask project is on `main`.
 
-Сервера здесь нет: логика игр работает в браузере на JavaScript, а пользователи, баланс,
-история транзакций и настройки игр хранятся в `localStorage`. У каждого посетителя свои данные,
-и они не синхронизируются между браузерами и устройствами.
+There is no server here: the game logic runs in the browser, and users, balances, transaction
+history and game settings are kept in `localStorage`. Every visitor has their own data, which is not
+synced between browsers or devices.
 
-Демо-администратор: `admin` / `admin`.
+Demo admin: `admin` / `admin`.
 
-## Публикация
+## Publishing
 
 Settings → Pages → Build and deployment → Source: **Deploy from a branch**,
-Branch: **gh-pages**, папка **/ (root)**.
+branch **gh-pages**, folder **/ (root)**.
 
-## Локальный запуск
+## Run locally
 
 ```bash
 python -m http.server 8000
 ```
 
-Затем откройте http://localhost:8000
+Then open http://localhost:8000.
 
-## Структура
+## Layout
 
 ```
-index.html, login.html, register.html, profile.html  — основные страницы
-slots.html, roulette.html, crash.html, mines.html     — игры
-admin*.html                                            — админ-панель
-js/store.js   — хранилище (пользователи, баланс, транзакции, конфиги)
-js/layout.js  — навбар, пополнение через рекламу, проверка доступа
-css/style.css — стили
-ad/           — рекламные видео
+index.html, login.html, register.html, profile.html  — main pages
+slots.html, roulette.html, crash.html, mines.html     — games
+admin*.html                                            — admin panel
+js/store.js   — storage (users, balance, transactions, settings)
+js/layout.js  — navbar, ad-video deposits, access checks
+css/style.css — styles
+ad/           — ad videos
 ```
 
-3D-сцена в «Падении хлеба» сделана на Three.js (подключается с CDN jsDelivr).
+The 3D scene in the Crash game ("Падение хлеба", a falling loaf of bread) uses Three.js, loaded from the jsDelivr CDN.
